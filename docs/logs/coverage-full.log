@@ -1,0 +1,128 @@
+
+> web-t11-gadgets@0.0.1 test:cov
+> jest --coverage
+
+PASS src/common/transformers/decimal.transformer.spec.ts
+PASS src/common/filters/http-exception.filter.spec.ts
+PASS src/shared/slug/slug.service.spec.ts
+PASS src/common/pipes/trim.pipe.spec.ts
+PASS src/auth/guards/jwt-auth.guard.spec.ts
+PASS src/auth/guards/roles.guard.spec.ts
+PASS src/common/filters/database-exception.filter.spec.ts
+PASS src/gadgets/gadgets.service.spec.ts
+PASS src/gadgets/gadgets.controller.spec.ts
+----------------------------------|---------|----------|---------|---------|----------------------
+File                              | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s    
+----------------------------------|---------|----------|---------|---------|----------------------
+All files                         |    42.4 |    32.47 |    32.6 |   42.45 |                      
+ src                              |       0 |      100 |       0 |       0 |                      
+  app.setup.ts                    |       0 |      100 |       0 |       0 | 1-60                 
+ src/auth                         |       0 |        0 |       0 |       0 |                      
+  auth.controller.ts              |       0 |        0 |       0 |       0 | 1-141                
+  auth.service.ts                 |       0 |        0 |       0 |       0 | 1-142                
+ src/auth/decorators              |   66.66 |        0 |   66.66 |   54.54 |                      
+  current-user.decorator.ts       |       0 |        0 |       0 |       0 | 1-13                 
+  public.decorator.ts             |     100 |      100 |     100 |     100 |                      
+  roles.decorator.ts              |     100 |      100 |     100 |     100 |                      
+ src/auth/dto                     |       0 |        0 |       0 |       0 |                      
+  auth-response.dto.ts            |       0 |        0 |     100 |       0 | 1-27                 
+  login.dto.ts                    |       0 |        0 |       0 |       0 | 1-26                 
+  register.dto.ts                 |       0 |        0 |       0 |       0 | 1-39                 
+ src/auth/guards                  |     100 |    86.66 |     100 |     100 |                      
+  jwt-auth.guard.ts               |     100 |       80 |     100 |     100 | 9                    
+  roles.guard.ts                  |     100 |       90 |     100 |     100 | 16                   
+ src/auth/strategies              |       0 |      100 |       0 |       0 |                      
+  jwt.strategy.ts                 |       0 |      100 |       0 |       0 | 1-19                 
+ src/brands                       |       0 |        0 |       0 |       0 |                      
+  brands.controller.ts            |       0 |        0 |       0 |       0 | 1-48                 
+  brands.service.ts               |       0 |        0 |       0 |       0 | 1-47                 
+ src/brands/dto                   |       0 |      100 |     100 |       0 |                      
+  create-brand.dto.ts             |       0 |      100 |     100 |       0 | 1-12                 
+ src/brands/entities              |   83.33 |       75 |       0 |   88.88 |                      
+  brand.entity.ts                 |   83.33 |       75 |       0 |   88.88 | 22                   
+ src/common/dto                   |     100 |      100 |     100 |     100 |                      
+  error-response.dto.ts           |     100 |      100 |     100 |     100 |                      
+ src/common/filters               |     100 |    88.23 |     100 |     100 |                      
+  database-exception.filter.ts    |     100 |       90 |     100 |     100 | 34                   
+  http-exception.filter.ts        |     100 |    85.71 |     100 |     100 | 36                   
+ src/common/interceptors          |       0 |        0 |       0 |       0 |                      
+  timing.interceptor.ts           |       0 |        0 |       0 |       0 | 1-40                 
+ src/common/middleware            |       0 |      100 |       0 |       0 |                      
+  http-logger.middleware.ts       |       0 |      100 |       0 |       0 | 1-19                 
+ src/common/pipes                 |     100 |      100 |     100 |     100 |                      
+  trim.pipe.ts                    |     100 |      100 |     100 |     100 |                      
+ src/common/swagger               |     100 |       50 |     100 |     100 |                      
+  api-responses.decorator.ts      |     100 |       50 |     100 |     100 | 33                   
+ src/common/transformers          |     100 |      100 |     100 |     100 |                      
+  decimal.transformer.ts          |     100 |      100 |     100 |     100 |                      
+ src/config                       |       0 |        0 |     100 |       0 |                      
+  auth.config.ts                  |       0 |        0 |     100 |       0 | 1-9                  
+ src/database                     |       0 |        0 |     100 |       0 |                      
+  database.config.ts              |       0 |        0 |     100 |       0 | 1-10                 
+ src/features                     |       0 |        0 |       0 |       0 |                      
+  features.controller.ts          |       0 |        0 |       0 |       0 | 1-24                 
+  features.service.ts             |       0 |        0 |       0 |       0 | 1-28                 
+ src/features/dto                 |       0 |      100 |     100 |       0 |                      
+  create-feature.dto.ts           |       0 |      100 |     100 |       0 | 1-7                  
+ src/features/entities            |      80 |      100 |       0 |   85.71 |                      
+  feature.entity.ts               |      80 |      100 |       0 |   85.71 | 13                   
+ src/gadgets                      |   98.83 |    87.36 |   97.36 |   98.79 |                      
+  gadgets.controller.ts           |     100 |       75 |     100 |     100 | 53-184               
+  gadgets.service.ts              |   98.47 |    92.53 |   96.29 |   98.42 | 127-136              
+ src/gadgets/dto                  |    86.4 |    68.75 |       0 |   89.89 |                      
+  create-gadget.dto.ts            |     100 |      100 |     100 |     100 |                      
+  gadget-aggregate.dto.ts         |   90.47 |      100 |       0 |   90.47 | 151-155              
+  gadget-response.dto.ts          |   87.23 |       75 |       0 |   87.23 | 79,83,89,120,123,131 
+  pagination-query.dto.ts         |   66.66 |       50 |       0 |   85.71 | 31,45                
+  update-gadget.dto.ts            |     100 |      100 |     100 |     100 |                      
+ src/gadgets/entities             |      80 |       75 |       0 |      88 |                      
+  gadget.entity.ts                |      80 |       75 |       0 |      88 | 55,67,78             
+ src/notifications                |       0 |        0 |       0 |       0 |                      
+  events.gateway.ts               |       0 |        0 |       0 |       0 | 1-141                
+  mail.service.ts                 |       0 |        0 |       0 |       0 | 1-73                 
+  notifications.controller.ts     |       0 |        0 |       0 |       0 | 1-72                 
+  notifications.service.ts        |       0 |        0 |       0 |       0 | 1-110                
+  order-notification.util.ts      |       0 |        0 |       0 |       0 | 1-57                 
+ src/notifications/dto            |       0 |        0 |       0 |       0 |                      
+  room.dto.ts                     |       0 |        0 |       0 |       0 | 1-37                 
+ src/notifications/interfaces     |       0 |        0 |       0 |       0 |                      
+  order-notification.interface.ts |       0 |        0 |       0 |       0 | 3-9                  
+ src/notifications/templates      |       0 |        0 |       0 |       0 |                      
+  order-email.template.ts         |       0 |        0 |       0 |       0 | 1-210                
+ src/orders                       |       0 |        0 |       0 |       0 |                      
+  orders.controller.ts            |       0 |        0 |       0 |       0 | 1-58                 
+  orders.service.ts               |       0 |        0 |       0 |       0 | 1-165                
+ src/orders/dto                   |       0 |        0 |     100 |       0 |                      
+  create-order.dto.ts             |       0 |      100 |     100 |       0 | 1-12                 
+  update-order-status.dto.ts      |       0 |        0 |     100 |       0 | 1-8                  
+ src/orders/entities              |       0 |        0 |       0 |       0 |                      
+  order.entity.ts                 |       0 |        0 |       0 |       0 | 1-101                
+ src/shared/config                |       0 |      100 |       0 |       0 |                      
+  app-config.provider.ts          |       0 |      100 |     100 |       0 | 7-9                  
+  fee-calculator.provider.ts      |       0 |      100 |       0 |       0 | 2-13                 
+ src/shared/request-id            |   71.42 |      100 |       0 |      60 |                      
+  request-id.service.ts           |   71.42 |      100 |       0 |      60 | 6-9                  
+ src/shared/slug                  |     100 |      100 |     100 |     100 |                      
+  slug.service.ts                 |     100 |      100 |     100 |     100 |                      
+ src/users                        |       0 |        0 |       0 |       0 |                      
+  users.service.ts                |       0 |        0 |       0 |       0 | 1-63                 
+ src/users/entities               |       0 |        0 |     100 |       0 |                      
+  user.entity.ts                  |       0 |        0 |     100 |       0 | 1-32                 
+ src/users/enums                  |     100 |      100 |     100 |     100 |                      
+  role.enum.ts                    |     100 |      100 |     100 |     100 |                      
+ src/warranties/entities          |   81.81 |       50 |       0 |    87.5 |                      
+  warranty.entity.ts              |   81.81 |       50 |       0 |    87.5 | 23                   
+----------------------------------|---------|----------|---------|---------|----------------------
+
+=============================== Coverage summary ===============================
+Statements   : 42.4% ( 444/1047 )
+Branches     : 32.47% ( 151/465 )
+Functions    : 32.6% ( 60/184 )
+Lines        : 42.45% ( 408/961 )
+================================================================================
+
+Test Suites: 9 passed, 9 total
+Tests:       63 passed, 63 total
+Snapshots:   0 total
+Time:        3.421 s
+Ran all test suites.

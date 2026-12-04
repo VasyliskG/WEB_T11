@@ -1,0 +1,103 @@
+PASS src/common/transformers/decimal.transformer.spec.ts
+  decimalTransformer
+    ✓ перетворює decimal-рядок з БД на число (7 ms)
+    ✓ зберігає null/undefined (2 ms)
+    ✓ передає число в БД без змін
+
+PASS src/common/pipes/trim.pipe.spec.ts
+  TrimPipe
+    ✓ обрізає рядки рекурсивно в об’єктах і масивах (6 ms)
+    ✓ не змінює числа, null та екземпляри класів (1 ms)
+    ✓ не чіпає custom-параметри (напр. @CurrentUser()) (1 ms)
+
+PASS src/common/filters/http-exception.filter.spec.ts
+  GlobalExceptionFilter
+    ✓ формує уніфіковану відповідь з масивом повідомлень валідації (10 ms)
+    ✓ підтримує рядкову відповідь і виводить назву статусу (1 ms)
+    ✓ повертає 404 з повідомленням сервісу (1 ms)
+    ✓ повертає 'Error' для нестандартного коду (1 ms)
+
+PASS src/auth/guards/roles.guard.spec.ts
+  RolesGuard
+    ✓ пропускає маршрут без @Roles() (5 ms)
+    ✓ пропускає користувача з дозволеною роллю
+    ✓ викидає ForbiddenException для недостатньої ролі (8 ms)
+    ✓ викидає ForbiddenException, якщо req.user відсутній (1 ms)
+
+PASS src/shared/slug/slug.service.spec.ts
+  SlugService
+    ✓ Флагманський смартфон → flahmanskyi-smartfon (7 ms)
+    ✓ Pro Laptop 16 → pro-laptop-16 (1 ms)
+    ✓ Під'їзд — Щастя! → pidizd-shchastia (1 ms)
+    ✓   Café  Déjà vu   → cafe-deja-vu
+
+PASS src/common/filters/database-exception.filter.spec.ts
+  DatabaseExceptionFilter
+    ✓ 23505 unique_violation → 409 Conflict (6 ms)
+    ✓ 23503 foreign_key_violation → 409 Conflict
+    ✓ інші помилки БД → 500 без розкриття деталей (1 ms)
+
+PASS src/auth/guards/jwt-auth.guard.spec.ts
+  JwtAuthGuard
+    ✓ пропускає @Public() маршрут без перевірки токена (6 ms)
+    ✓ делегує перевірку токена passport для захищених маршрутів (1 ms)
+
+PASS src/gadgets/gadgets.service.spec.ts
+  GadgetsService
+    ✓ повинен бути визначений (14 ms)
+    create
+      ✓ повинен успішно створити новий гаджет (5 ms)
+      ✓ повинен перевикористати наявні фічі та створити нові (cascade) (2 ms)
+      ✓ повинен прив’язати наявний бренд за brandId (2 ms)
+      ✓ повинен викидати NotFoundException, якщо бренд не існує, і не зберігати гаджет (19 ms)
+    findOne
+      ✓ повинен повернути гаджет за коректним ID (3 ms)
+      ✓ повинен викидати NotFoundException, якщо гаджет не знайдено (2 ms)
+    findFullAggregate
+      ✓ повинен завантажити brand, features та warranty одним запитом (2 ms)
+      ✓ повинен викидати NotFoundException для відсутнього агрегата (2 ms)
+    findAll
+      ✓ повинен повернути сторінку даних із метаданими пагінації (2 ms)
+      ✓ повинен фільтрувати за брендом (INNER JOIN) та екранувати пошук LIKE (4 ms)
+      ✓ повинен фільтрувати за фічею через підзапит (2 ms)
+    update
+      ✓ повинен викидати NotFoundException, якщо гаджет відсутній (2 ms)
+      ✓ повинен змінити лише передані поля та перегенерувати slug (2 ms)
+      ✓ повинен перевірити й змінити бренд (1 ms)
+    remove / removePermanently / restore
+      ✓ remove: повинен м'яко видалити наявний гаджет (1 ms)
+      ✓ remove: не повинен викликати softDelete для відсутнього гаджета (1 ms)
+      ✓ removePermanently: повинен видалити запис (1 ms)
+      ✓ removePermanently: повинен викидати NotFoundException, якщо нічого не видалено (1 ms)
+      ✓ restore: повинен відновити м'яко видалений гаджет (2 ms)
+      ✓ restore: не повинен викликати restore для активного гаджета (1 ms)
+      ✓ restore: повинен викидати NotFoundException для відсутнього гаджета (1 ms)
+      ✓ decreaseStock: повинен атомарно зменшити залишок (2 ms)
+    транзакційний агрегат
+      ✓ createTransactional: повинен зберегти гаджет, бренд і гарантію в одній транзакції (2 ms)
+      ✓ createTransactional: повинен викидати BadRequestException (ROLLBACK) при від'ємній ціні (3 ms)
+      ✓ createTransactional: повинен відкотити транзакцію при simulateFailure (1 ms)
+      ✓ replaceTransactional: повинен викидати NotFoundException для відсутнього гаджета (2 ms)
+      ✓ replaceTransactional: повинен видалити гарантію, якщо її немає в новому агрегаті (2 ms)
+    onModuleInit (початкові дані)
+      ✓ не повинен додавати дані, якщо таблиця не порожня (1 ms)
+      ✓ повинен заповнити порожню таблицю трьома гаджетами (1 ms)
+      ✓ повинен прокинути помилку, якщо таблиці не існує (2 ms)
+
+PASS src/gadgets/gadgets.controller.spec.ts
+  GadgetsController
+    ✓ повинен бути визначений (14 ms)
+    ✓ create: повинен передати DTO у сервіс і повернути створений гаджет (3 ms)
+    ✓ findAll: повинен викликати сервіс із query та встановити X-Request-Id (3 ms)
+    ✓ findOne: повинен повернути гаджет за ID (2 ms)
+    ✓ findOne: повинен прокинути NotFoundException із сервісу (8 ms)
+    ✓ findFull: повинен делегувати findFullAggregate (1 ms)
+    ✓ update: повинен передати id та DTO у сервіс (2 ms)
+    ✓ транзакційні маршрути: повинні делегувати create/replace (2 ms)
+    ✓ remove / removePermanently / restore: повинні викликати відповідні методи сервісу (2 ms)
+
+Test Suites: 9 passed, 9 total
+Tests:       63 passed, 63 total
+Snapshots:   0 total
+Time:        1.872 s, estimated 2 s
+Ran all test suites.

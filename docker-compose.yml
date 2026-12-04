@@ -1,0 +1,61 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: nest_store_db_t11
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: nest_user
+      POSTGRES_PASSWORD: nest_password
+      POSTGRES_DB: store_db
+    ports:
+      - "5436:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nest_user -d store_db"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # SMTP-пастка: перехоплює всі листи, нічого не відправляє назовні
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: nest_mailpit_t11
+    restart: unless-stopped
+    ports:
+      - "1025:1025" # SMTP
+      - "8025:8025" # Web UI
+    environment:
+      MP_SMTP_AUTH_ACCEPT_ANY: 1
+      MP_SMTP_AUTH_ALLOW_INSECURE: 1
+
+  # Застосунок у контейнері (бонус ПР № 11):
+  #   docker compose --profile app up -d --build
+  api:
+    build: .
+    image: gadget-store-api:latest
+    container_name: nest_store_api_t11
+    profiles: ["app"]
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PORT: 3000
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USER: nest_user
+      DB_PASSWORD: nest_password
+      DB_NAME: store_db
+      MAIL_HOST: mailpit
+      MAIL_PORT: 1025
+      APP_URL: http://localhost:3080
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:-change-me-access-secret}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:-change-me-refresh-secret}
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:-Admin12345}
+      SEED_MANAGER_PASSWORD: ${SEED_MANAGER_PASSWORD:-Manager12345}
+    ports:
+      - "3080:3000"
+
+volumes:
+  pgdata:

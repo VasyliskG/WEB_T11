@@ -1,0 +1,17 @@
+{
+  "moduleFileExtensions": ["js", "json", "ts"],
+  "rootDir": ".",
+  "testEnvironment": "node",
+  "testRegex": ".e2e-spec.ts$",
+  "transform": {
+    "^.+\\.(t|j)s$": [
+      "<rootDir>/esm-interop.transformer.js",
+      { "tsconfig": "<rootDir>/../tsconfig.spec.json" }
+    ]
+  },
+  "transformIgnorePatterns": [
+    "node_modules/(?!(@nestjs/(typeorm|jwt|passport|mapped-types))/)"
+  ],
+  "setupFiles": ["<rootDir>/setup-e2e.ts"],
+  "testTimeout": 30000
+}

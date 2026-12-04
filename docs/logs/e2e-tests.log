@@ -1,0 +1,37 @@
+PASS test/gadgets.e2e-spec.ts
+  GadgetsController (e2e)
+    POST /gadgets — створення
+      ✓ /gadgets (POST) - створення сутності з валідними даними [201 Created] (22 ms)
+      ✓ /gadgets/:id (GET) - створений гаджет збережено в БД (9 ms)
+      ✓ пробіли навколо рядків обрізаються TrimPipe до валідації (11 ms)
+    POST /gadgets — валідація (граничні випадки варіанта 1)
+      ✓ /gadgets (POST) - відхилення некоректних даних [400 Bad Request] (5 ms)
+      ✓ від'ємна ціна → 400 (4 ms)
+      ✓ нульова ціна → 400 (5 ms)
+      ✓ ціна як рядок → 400 (5 ms)
+      ✓ RAM = 0 ГБ → 400 (3 ms)
+      ✓ від'ємний обсяг RAM → 400 (3 ms)
+      ✓ нереалістичний обсяг RAM (2048 ГБ) → 400 (3 ms)
+      ✓ дробовий обсяг RAM (7.5 ГБ) → 400 (5 ms)
+      ✓ назва з самих пробілів → 400 (3 ms)
+      ✓ невідоме поле (forbidNonWhitelisted) → 400 (3 ms)
+      ✓ некоректні дані не потрапляють у БД (2 ms)
+    захист маршрутів (JWT + RBAC)
+      ✓ /gadgets (POST) - заборона доступу без токена [401 Unauthorized] (2 ms)
+      ✓ /gadgets/:id (DELETE) - видалення без токена [401 Unauthorized] (2 ms)
+      ✓ /gadgets (POST) - невалідний токен [401 Unauthorized] (2 ms)
+      ✓ /gadgets (POST) - роль CUSTOMER [403 Forbidden] (2 ms)
+      ✓ /gadgets (GET) - каталог публічний [200 OK] (8 ms)
+    пошук і видалення
+      ✓ /gadgets/:id (GET) - неіснуючий UUID [404 Not Found] (4 ms)
+      ✓ /gadgets/:id (GET) - id не UUID [400 Bad Request] (2 ms)
+      ✓ /gadgets/:id (DELETE) - адмін м'яко видаляє гаджет [204], після чого GET → 404 (11 ms)
+    Swagger / OpenAPI
+      ✓ /api/docs (GET) - сторінка Swagger UI [200 text/html] (2 ms)
+      ✓ /api/docs-json (GET) - специфікація OpenAPI 3.0 (4 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       24 passed, 24 total
+Snapshots:   0 total
+Time:        1.817 s, estimated 2 s
+Ran all test suites.

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+coverage/
+coverage-e2e/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example

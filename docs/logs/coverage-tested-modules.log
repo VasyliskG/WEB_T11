@@ -1,0 +1,35 @@
+-------------------------------|---------|----------|---------|---------|----------------------
+File                           | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s    
+-------------------------------|---------|----------|---------|---------|----------------------
+All files                      |   92.15 |    86.14 |   76.05 |   93.91 |                      
+ auth/guards                   |     100 |    86.66 |     100 |     100 |                      
+  jwt-auth.guard.ts            |     100 |       80 |     100 |     100 | 9                    
+  roles.guard.ts               |     100 |       90 |     100 |     100 | 16                   
+ common/filters                |     100 |    88.23 |     100 |     100 |                      
+  database-exception.filter.ts |     100 |       90 |     100 |     100 | 34                   
+  http-exception.filter.ts     |     100 |    85.71 |     100 |     100 | 36                   
+ common/pipes                  |     100 |      100 |     100 |     100 |                      
+  trim.pipe.ts                 |     100 |      100 |     100 |     100 |                      
+ common/transformers           |     100 |      100 |     100 |     100 |                      
+  decimal.transformer.ts       |     100 |      100 |     100 |     100 |                      
+ gadgets                       |    93.4 |    87.36 |   97.36 |   94.25 |                      
+  gadgets.controller.ts        |     100 |       75 |     100 |     100 | 53-184               
+  gadgets.module.ts            |       0 |      100 |     100 |       0 | 1-18                 
+  gadgets.service.ts           |   98.47 |    92.53 |   96.29 |   98.42 | 127-136              
+ gadgets/dto                   |    86.4 |    68.75 |       0 |   89.89 |                      
+  create-gadget.dto.ts         |     100 |      100 |     100 |     100 |                      
+  gadget-aggregate.dto.ts      |   90.47 |      100 |       0 |   90.47 | 151-155              
+  gadget-response.dto.ts       |   87.23 |       75 |       0 |   87.23 | 79,83,89,120,123,131 
+  pagination-query.dto.ts      |   66.66 |       50 |       0 |   85.71 | 31,45                
+  update-gadget.dto.ts         |     100 |      100 |     100 |     100 |                      
+ gadgets/entities              |      80 |       75 |       0 |      88 |                      
+  gadget.entity.ts             |      80 |       75 |       0 |      88 | 55,67,78             
+ shared/slug                   |     100 |      100 |     100 |     100 |                      
+  slug.service.ts              |     100 |      100 |     100 |     100 |                      
+-------------------------------|---------|----------|---------|---------|----------------------
+
+Test Suites: 9 passed, 9 total
+Tests:       63 passed, 63 total
+Snapshots:   0 total
+Time:        3.506 s
+Ran all test suites.

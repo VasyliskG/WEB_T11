@@ -1,0 +1,35 @@
+# Render Blueprint (бонус ПР № 11): Dashboard → New → Blueprint → вибрати репозиторій.
+# Створює PostgreSQL (free) і Docker-сервіс з цього Dockerfile.
+# Після першого деплою: Shell сервісу → node dist/database/seeds/users.seed.js
+databases:
+  - name: gadget-store-db
+    plan: free
+    databaseName: store_db
+    user: nest_user
+
+services:
+  - type: web
+    name: gadget-store-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/docs-json
+    envVars:
+      - key: DB_HOST
+        fromDatabase: { name: gadget-store-db, property: host }
+      - key: DB_PORT
+        fromDatabase: { name: gadget-store-db, property: port }
+      - key: DB_USER
+        fromDatabase: { name: gadget-store-db, property: user }
+      - key: DB_PASSWORD
+        fromDatabase: { name: gadget-store-db, property: password }
+      - key: DB_NAME
+        fromDatabase: { name: gadget-store-db, property: database }
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: SEED_ADMIN_PASSWORD
+        sync: false
+      - key: SEED_MANAGER_PASSWORD
+        sync: false
